@@ -53,19 +53,26 @@ pip install -r requirements.txt
 npm install
 ```
 
-4. **Run migrations**
+4. **Create Database**
+   Make sure you have MySQL installed and running.
+
+```bash
+mysql -u root -p -e "CREATE DATABASE topic_hub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+```
+
+5. **Run migrations**
 
 ```bash
 python manage.py migrate
 ```
 
-5. **Create superuser**
+6. **Create superuser**
 
 ```bash
 python manage.py createsuperuser
 ```
 
-6. **Run development server**
+7. **Run development server**
 
 You need to run two terminals:
 
@@ -81,7 +88,7 @@ Terminal 2 (Tailwind CSS):
 npm run dev
 ```
 
-7. **Access the application**
+8. **Access the application**
 
 - Main site: http://127.0.0.1:8000/
 - Admin panel: http://127.0.0.1:8000/admin/
