@@ -1,3 +1,6 @@
+
+<img src="./static/images/logo.png" height="80" alt="Topic Hub">
+
 # TopicHub
 
 A modern discussion forum built with Django, featuring category-based organization, user authentication, and role-based permissions. Created by [Ismael Ait El Kamel](https://github.com/ismaelaek) for educational purposes.
