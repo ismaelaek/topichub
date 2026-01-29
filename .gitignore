@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media/
+
+# Virtual Environment
+topic_hub_venv/
+venv/
+env/
+.env
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Static generated files
+# We might want to keep output.css if we don't build it in production, 
+# but usually generated files are ignored. 
+# However, if the user isn't running a build step in deployment, they might need it.
+# For now, I'll specificially NOT ignore output.css unless it causes conflicts, 
+# but I WILL ignore the cache from django-compressor if it exists.
+CACHE/
+staticfiles/
