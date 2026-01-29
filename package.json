@@ -1,9 +1,14 @@
 {
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.18",
+    "@tailwindcss/typography": "^0.5.19",
     "tailwindcss": "^4.1.18"
   },
   "dependencies": {
     "flowbite": "^4.0.1"
+  },
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./static/src/input.css -o ./static/src/output.css --watch",
+    "build": "npx @tailwindcss/cli -i ./static/src/input.css -o ./static/src/output.css --minify"
   }
 }

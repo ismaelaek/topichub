@@ -1,4 +1,3 @@
-
 <img src="./static/images/logo.png" height="80" alt="Topic Hub">
 
 # TopicHub
@@ -16,19 +15,23 @@ A modern discussion forum built with Django, featuring category-based organizati
 ## 📦 Installation
 
 ### Prerequisites
+
 - Python 3.11+
 - pip
 - virtualenv (recommended)
+- Node.js & npm
 
 ### Setup Instructions
 
 1. **Clone the repository**
+
 ```bash
 git clone https://github.com/ismaelaek/topichub.git
 cd topichub
 ```
 
 2. **Create and activate virtual environment**
+
 ```bash
 # Create virtual environment
 python -m venv topic_hub_venv
@@ -41,26 +44,45 @@ topic_hub_venv\Scripts\activate
 ```
 
 3. **Install dependencies**
+
 ```bash
+# Python dependencies
 pip install -r requirements.txt
+
+# Node.js dependencies (Tailwind CSS & Flowbite)
+npm install
 ```
 
 4. **Run migrations**
+
 ```bash
 python manage.py migrate
 ```
 
 5. **Create superuser**
+
 ```bash
 python manage.py createsuperuser
 ```
 
 6. **Run development server**
+
+You need to run two terminals:
+
+Terminal 1 (Django):
+
 ```bash
 python manage.py runserver
 ```
 
+Terminal 2 (Tailwind CSS):
+
+```bash
+npm run dev
+```
+
 7. **Access the application**
+
 - Main site: http://127.0.0.1:8000/
 - Admin panel: http://127.0.0.1:8000/admin/
 
@@ -92,6 +114,7 @@ topichub/
 ## 📚 Usage
 
 ### For Users
+
 1. Register an account or login
 2. Browse categories and topics
 3. Create new topics in relevant categories
@@ -99,11 +122,13 @@ topichub/
 5. Edit/delete your own posts
 
 ### For Moderators
+
 - Access to edit/delete any topic or reply
 - Manage inappropriate content
 - Monitor discussions
 
 ### For Administrators
+
 - Full access via Django admin panel
 - User management and role assignment
 - Category creation and management
