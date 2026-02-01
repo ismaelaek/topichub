@@ -32,13 +32,13 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     "unfold",
+    "forum.apps.ForumConfig",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'forum',
     'compressor',
 ]
 
@@ -136,3 +136,4 @@ STATICFILES_FINDERS = (
     'compressor.finders.CompressorFinder',
 )
 
+AUTH_USER_MODEL = 'forum.User'
