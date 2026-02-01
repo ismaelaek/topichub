@@ -28,7 +28,7 @@
                     id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown"
                     data-dropdown-placement="bottom">
                     <span class="sr-only">Open user menu</span>
-                    <img class="w-8 h-8 rounded-full" src="/docs/images/people/profile-picture-5.jpg" alt="user photo">
+                    <img class="w-8 h-8 rounded-full" src="static/images/avatar.jpg" alt="user photo">
                 </button>
                 <!-- Dropdown menu -->
                 <div class="z-50 hidden bg-white border border-gray-200 rounded-base shadow-lg w-44" id="user-dropdown">
@@ -40,10 +40,6 @@
                         <li>
                             <a href="#"
                                 class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded">Profile</a>
-                        </li>
-                        <li>
-                            <a href="#"
-                                class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded">Earnings</a>
                         </li>
                         <li>
                             <a href="#"
@@ -76,8 +72,17 @@
                                 </svg>
                             </div>
                             <input type="text" id="input-group-2"
-                                class="block w-full ps-9 pe-3 py-2.5 bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-base focus:ring-primary-500 focus:border-primary-500 px-2.5 py-2 shadow-xs placeholder:text-gray-500"
+                                class="block w-full ps-9 pe-12 py-2.5 bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-base focus:ring-primary-500 focus:border-primary-500 px-2.5 py-2 shadow-xs placeholder:text-gray-500"
                                 placeholder="Search">
+                            <button type="button"
+                                class="absolute inset-y-0 end-0 flex items-center pe-3 text-gray-500 hover:text-primary-700 transition-colors cursor-pointer">
+                                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                                    height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                                        d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                                </svg>
+                                <span class="sr-only cursor-pointer">Search</span>
+                            </button>
                         </div>
                     </li>
                     <li class="mt-3 lg:mt-auto">
@@ -86,12 +91,14 @@
                             aria-current="page">Home</a>
                     </li>
                     <li>
-                        <a href="#" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-primary-700 md:p-0 md:dark:hover:bg-transparent">
+                        <a href="#"
+                            class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-primary-700 md:p-0 md:dark:hover:bg-transparent">
                             Topics
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-primary-700 md:p-0 md:dark:hover:bg-transparent">
+                        <a href="#"
+                            class="block py-2 px-3 text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:text-primary-700 md:p-0 md:dark:hover:bg-transparent">
                             Communities
                         </a>
                     </li>
@@ -106,8 +113,17 @@
                     </svg>
                 </div>
                 <input type="text" id="input-group-1"
-                    class="block w-full ps-9 pe-3 py-2.5 bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-base focus:ring-primary-500 focus:border-primary-500 px-2.5 py-2 shadow-xs placeholder:text-gray-500"
+                    class="block w-full ps-9 pe-12 py-2.5 bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-base focus:ring-primary-500 focus:border-primary-500 px-2.5 py-2 shadow-xs placeholder:text-gray-500"
                     placeholder="Search">
+                <button type="button"
+                    class="absolute inset-y-0 end-0 flex items-center pe-3 text-gray-500 hover:text-primary-700 transition-colors">
+                    <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                            d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                    </svg>
+                    <span class="sr-only">Search</span>
+                </button>
             </div>
         </div>
     </nav>
