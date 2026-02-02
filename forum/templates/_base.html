@@ -12,7 +12,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
               rel="stylesheet">
-        <title>Start Any Conversation Todya - Topic Hub </title>
+        <title>Start Any Conversation Todya - Topic Hub</title>
         {% compress css %}
             <link rel="stylesheet" href="{% static 'src/output.css' %}">
         {% endcompress %}
@@ -40,8 +40,8 @@
                             {% else %}
                                 <div class="relative w-8 h-8 overflow-hidden bg-gray-100 rounded-full">
                                     <img class="w-full h-full object-cover"
-                                     src="{% static 'images/avatar.jpg' %}"
-                                     alt="{{ user.username }}">
+                                         src="{% static 'images/avatar.jpg' %}"
+                                         alt="{{ user.username }}">
                                 </div>
                             {% endif %}
                         </button>
