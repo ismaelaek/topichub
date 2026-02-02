@@ -12,7 +12,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
               rel="stylesheet">
-        <title>Django + Tailwind CSS + Flowbite</title>
+        <title>Start Any Conversation Todya - Topic Hub </title>
         {% compress css %}
             <link rel="stylesheet" href="{% static 'src/output.css' %}">
         {% endcompress %}
@@ -38,13 +38,10 @@
                                      src="{{ user.avatar.url }}"
                                      alt="user photo">
                             {% else %}
-                                <div class="relative w-8 h-8 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
-                                    <svg class="absolute w-10 h-10 text-gray-400 -left-1"
-                                         fill="currentColor"
-                                         viewBox="0 0 20 20"
-                                         xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
-                                    </svg>
+                                <div class="relative w-8 h-8 overflow-hidden bg-gray-100 rounded-full">
+                                    <img class="w-full h-full object-cover"
+                                     src="{% static 'images/avatar.jpg' %}"
+                                     alt="{{ user.username }}">
                                 </div>
                             {% endif %}
                         </button>
@@ -58,7 +55,7 @@
                             <ul class="p-2 text-sm text-gray-500 font-medium"
                                 aria-labelledby="user-menu-button">
                                 <li>
-                                    <a href="#"
+                                    <a href="{% url 'profile' %}"
                                        class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded">Profile</a>
                                 </li>
                                 <li>

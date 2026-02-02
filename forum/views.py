@@ -3,11 +3,33 @@ from django.contrib.auth import login
 from django.contrib import messages
 from .models import User
 
+from django.contrib.auth.decorators import login_required
+
 # Create your views here.
 
 def index(request):
     return render(request, 'index.html')
 
+@login_required
+def profile(request):
+    return render(request, 'profile.html')
+
+@login_required
+def edit_profile(request):
+    if request.method == 'POST':
+        user = request.user
+        user.first_name = request.POST.get('first_name', '')
+        user.last_name = request.POST.get('last_name', '')
+        user.bio = request.POST.get('bio', '')
+        
+        if 'avatar' in request.FILES:
+            user.avatar = request.FILES['avatar']
+            
+        user.save()
+        messages.success(request, 'Profile updated successfully!')
+        return redirect('profile')
+        
+    return render(request, 'editProfile.html')
 
 def register(request):
     if request.method == 'POST':

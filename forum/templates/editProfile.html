@@ -1,0 +1,96 @@
+{% extends "_base.html" %}
+{% load static %}
+{% block content %}
+    <div class="w-full mx-auto">
+        <div class="bg-white border border-gray-200 rounded-base shadow-xs p-6">
+            <div class="mb-6 border-b border-gray-100 pb-4 flex justify-between items-center">
+                <div>
+                    <h1 class="text-xl font-semibold text-gray-900">Edit Profile</h1>
+                    <p class="text-sm text-gray-500 mt-1">Update your personal information</p>
+                </div>
+                <a href="{% url 'profile' %}"
+                   class="text-sm text-gray-500 hover:text-primary-600 transition-colors">Cancel</a>
+            </div>
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+                {% if messages %}
+                    <div class="mb-4">
+                        {% for message in messages %}
+                            <div class="p-4 mb-2 text-sm {% if message.tags == 'success' %}text-green-800 bg-green-50{% else %}text-red-800 bg-red-50{% endif %} rounded-lg"
+                                 role="alert">
+                                <span class="font-medium">Notice:</span> {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <!-- Avatar Section -->
+                <div class="flex items-center gap-6">
+                    <div class="shrink-0">
+                        {% if user.avatar %}
+                            <img class="h-20 w-20 object-cover rounded-full ring-2 ring-gray-100"
+                                 src="{{ user.avatar.url }}"
+                                 alt="Current profile photo"
+                                 width="80"
+                                 height="80">
+                        {% else %}
+                            <img class="h-20 w-20 object-cover rounded-full ring-2 ring-gray-100"
+                                 src="{% static 'images/avatar.jpg' %}"
+                                 alt="Default profile photo"
+                                 width="80"
+                                 height="80">
+                        {% endif %}
+                    </div>
+                    <label class="block">
+                        <span class="sr-only">Choose profile photo</span>
+                        <input type="file"
+                               name="avatar"
+                               accept="image/*"
+                               class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 transition-colors cursor-pointer " />
+                    </label>
+                </div>
+                <div class="grid gap-6 md:grid-cols-2">
+                    <div>
+                        <label for="first_name" class="block mb-2 text-sm font-medium text-gray-900">First name</label>
+                        <input type="text"
+                               id="first_name"
+                               name="first_name"
+                               value="{{ user.first_name }}"
+                               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 outline-none transition-all"
+                               placeholder="John">
+                    </div>
+                    <div>
+                        <label for="last_name" class="block mb-2 text-sm font-medium text-gray-900">Last name</label>
+                        <input type="text"
+                               id="last_name"
+                               name="last_name"
+                               value="{{ user.last_name }}"
+                               class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 outline-none transition-all"
+                               placeholder="Doe">
+                    </div>
+                </div>
+                <div>
+                    <label for="email" class="block mb-2 text-sm font-medium text-gray-900">Email (Read only)</label>
+                    <input type="email"
+                           id="email"
+                           value="{{ user.email }}"
+                           disabled
+                           class="bg-gray-100 border border-gray-300 text-gray-500 text-sm rounded-lg block w-full p-2.5 cursor-not-allowed">
+                </div>
+                <div>
+                    <label for="bio" class="block mb-2 text-sm font-medium text-gray-900">Bio</label>
+                    <textarea id="bio"
+                              name="bio"
+                              rows="4"
+                              class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all resize-none"
+                              placeholder="Write a short bio about yourself...">{{ user.bio }}</textarea>
+                </div>
+                <div class="flex justify-end pt-4">
+                    <button type="submit"
+                            class="text-white bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 transition-colors focus:outline-none cursor-pointer">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock content %}
