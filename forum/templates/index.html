@@ -1,142 +1,136 @@
 <!-- templates/index.html -->
-
 {% extends "_base.html" %}
-
 {% block content %}
-
-<!-- ── Compose Form ── -->
-<form action="" method="post" class="bg-white border border-gray-200 rounded-base shadow-xs p-5 mb-8">
-  {% csrf_token %}
-  <input type="text"
-         name="title"
-         placeholder="Topic title"
-         class="w-full text-sm text-gray-900 placeholder-gray-400 border-b border-gray-200 pb-3 mb-3 outline-none focus:border-primary-500 transition-colors">
-  <textarea name="content"
-            rows="3"
-            placeholder="Write something…"
-            class="w-full text-sm text-gray-600 placeholder-gray-400 outline-none resize-none focus:text-gray-900 transition-colors"></textarea>
-  <div class="flex justify-end mt-4">
-    <button type="submit"
-            class="bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium px-5 py-2 rounded-base transition-colors">
-      Publish
-    </button>
+  <!-- ── Compose Form ── -->
+  {% if user.is_authenticated %}
+    <form action=""
+          method="post"
+          class="bg-white border border-gray-200 rounded-base shadow-xs p-5 mb-8">
+      {% csrf_token %}
+      <input type="text"
+             name="title"
+             placeholder="Topic title"
+             class="w-full text-sm rounded-lg text-gray-900 placeholder-gray-400 border-b border-gray-200 pb-3 mb-3 outline-none focus:border-primary-500 transition-colors">
+      <textarea name="content"
+                rows="3"
+                placeholder="Write something…"
+                class="w-full text-sm rounded-lg text-gray-600 placeholder-gray-400 outline-none resize-none focus:text-gray-900 transition-colors"></textarea>
+      <div class="flex justify-end mt-4">
+        <button type="submit"
+                class="bg-primary-700 hover:bg-primary-800 text-white text-sm font-medium px-5 py-2 rounded-base transition-colors">
+          Publish
+        </button>
+      </div>
+    </form>
+  {% endif %}
+  <!-- ── Header ── -->
+  <div class="flex items-center justify-between mb-5 pb-3 border-b border-gray-200">
+    <h1 class="text-xl font-semibold text-gray-900">Trending Topics</h1>
+    <span class="text-xs text-gray-400">5 topics</span>
   </div>
-</form>
-
-<!-- ── Header ── -->
-<div class="flex items-center justify-between mb-5 pb-3 border-b border-gray-200">
-  <h1 class="text-xl font-semibold text-gray-900">Trending Topics</h1>
-  <span class="text-xs text-gray-400">5 topics</span>
-</div>
-
-<!-- ── Topic 1 ── -->
-<div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
-  <div class="min-w-0 flex-1">
-    <div class="flex items-center gap-2 mb-1.5">
-      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">A</span>
-      <span class="text-xs text-gray-500">alice</span>
-      <span class="text-gray-300">·</span>
-      <span class="text-xs text-gray-400">2 hours ago</span>
+  <!-- ── Topic 1 ── -->
+  <div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">A</span>
+        <span class="text-xs text-gray-500">alice</span>
+        <span class="text-gray-300">·</span>
+        <span class="text-xs text-gray-400">2 hours ago</span>
+      </div>
+      <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
+        Best practices for scaling Django with async views?
+      </h2>
+      <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
+        I've been experimenting with Django's async support for a high-traffic API and ran into some quirks with the ORM. Curious what others have seen in production…
+      </p>
     </div>
-    <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
-      Best practices for scaling Django with async views?
-    </h2>
-    <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
-      I've been experimenting with Django's async support for a high-traffic API and ran into some quirks with the ORM. Curious what others have seen in production…
-    </p>
-  </div>
-  <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
-    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">24 replies</span>
-    <span class="text-xs text-gray-400">142 views</span>
-  </div>
-</div>
-
-<!-- ── Topic 2 ── -->
-<div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
-  <div class="min-w-0 flex-1">
-    <div class="flex items-center gap-2 mb-1.5">
-      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">M</span>
-      <span class="text-xs text-gray-500">mike92</span>
-      <span class="text-gray-300">·</span>
-      <span class="text-xs text-gray-400">5 hours ago</span>
+    <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
+      <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">24 replies</span>
+      <span class="text-xs text-gray-400">142 views</span>
     </div>
-    <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
-      Anyone tried deploying on Fly.io lately?
-    </h2>
-    <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
-      Just migrated a mid-size app over the weekend. The CLI is slick but the pricing tier confused me at first. Happy to share notes.
-    </p>
   </div>
-  <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
-    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">11 replies</span>
-    <span class="text-xs text-gray-400">89 views</span>
-  </div>
-</div>
-
-<!-- ── Topic 3 ── -->
-<div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
-  <div class="min-w-0 flex-1">
-    <div class="flex items-center gap-2 mb-1.5">
-      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">S</span>
-      <span class="text-xs text-gray-500">sara_w</span>
-      <span class="text-gray-300">·</span>
-      <span class="text-xs text-gray-400">1 day ago</span>
+  <!-- ── Topic 2 ── -->
+  <div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">M</span>
+        <span class="text-xs text-gray-500">mike92</span>
+        <span class="text-gray-300">·</span>
+        <span class="text-xs text-gray-400">5 hours ago</span>
+      </div>
+      <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
+        Anyone tried deploying on Fly.io lately?
+      </h2>
+      <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
+        Just migrated a mid-size app over the weekend. The CLI is slick but the pricing tier confused me at first. Happy to share notes.
+      </p>
     </div>
-    <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
-      How are you handling auth in 2025?
-    </h2>
-    <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
-      With passkeys gaining traction, I feel like the landscape shifted a lot. What stack are people actually shipping with right now?
-    </p>
-  </div>
-  <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
-    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">38 replies</span>
-    <span class="text-xs text-gray-400">210 views</span>
-  </div>
-</div>
-
-<!-- ── Topic 4 ── -->
-<div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
-  <div class="min-w-0 flex-1">
-    <div class="flex items-center gap-2 mb-1.5">
-      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">K</span>
-      <span class="text-xs text-gray-500">kai_dev</span>
-      <span class="text-gray-300">·</span>
-      <span class="text-xs text-gray-400">2 days ago</span>
+    <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
+      <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">11 replies</span>
+      <span class="text-xs text-gray-400">89 views</span>
     </div>
-    <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
-      Tailwind vs. utility-first CSS — still worth it?
-    </h2>
-    <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
-      We adopted Tailwind two years ago and the team velocity jumped. But I keep seeing posts saying it's bloat. What's the real take?
-    </p>
   </div>
-  <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
-    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">7 replies</span>
-    <span class="text-xs text-gray-400">56 views</span>
-  </div>
-</div>
-
-<!-- ── Topic 5 ── -->
-<div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
-  <div class="min-w-0 flex-1">
-    <div class="flex items-center gap-2 mb-1.5">
-      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">J</span>
-      <span class="text-xs text-gray-500">jin</span>
-      <span class="text-gray-300">·</span>
-      <span class="text-xs text-gray-400">3 days ago</span>
+  <!-- ── Topic 3 ── -->
+  <div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">S</span>
+        <span class="text-xs text-gray-500">sara_w</span>
+        <span class="text-gray-300">·</span>
+        <span class="text-xs text-gray-400">1 day ago</span>
+      </div>
+      <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
+        How are you handling auth in 2025?
+      </h2>
+      <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
+        With passkeys gaining traction, I feel like the landscape shifted a lot. What stack are people actually shipping with right now?
+      </p>
     </div>
-    <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
-      PostgreSQL vs. NoSQL for a read-heavy app
-    </h2>
-    <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
-      We're hitting read bottlenecks at ~10k req/s. Considered Redis caching but not sure if switching the DB layer entirely makes more sense. Thoughts?
-    </p>
+    <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
+      <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">38 replies</span>
+      <span class="text-xs text-gray-400">210 views</span>
+    </div>
   </div>
-  <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
-    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">19 replies</span>
-    <span class="text-xs text-gray-400">178 views</span>
+  <!-- ── Topic 4 ── -->
+  <div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">K</span>
+        <span class="text-xs text-gray-500">kai_dev</span>
+        <span class="text-gray-300">·</span>
+        <span class="text-xs text-gray-400">2 days ago</span>
+      </div>
+      <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
+        Tailwind vs. utility-first CSS — still worth it?
+      </h2>
+      <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
+        We adopted Tailwind two years ago and the team velocity jumped. But I keep seeing posts saying it's bloat. What's the real take?
+      </p>
+    </div>
+    <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
+      <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">7 replies</span>
+      <span class="text-xs text-gray-400">56 views</span>
+    </div>
   </div>
-</div>
-
+  <!-- ── Topic 5 ── -->
+  <div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center gap-2 mb-1.5">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">J</span>
+        <span class="text-xs text-gray-500">jin</span>
+        <span class="text-gray-300">·</span>
+        <span class="text-xs text-gray-400">3 days ago</span>
+      </div>
+      <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
+        PostgreSQL vs. NoSQL for a read-heavy app
+      </h2>
+      <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">
+        We're hitting read bottlenecks at ~10k req/s. Considered Redis caching but not sure if switching the DB layer entirely makes more sense. Thoughts?
+      </p>
+    </div>
+    <div class="flex flex-col items-end gap-1 shrink-0 pt-0.5">
+      <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">19 replies</span>
+      <span class="text-xs text-gray-400">178 views</span>
+    </div>
+  </div>
 {% endblock content %}
