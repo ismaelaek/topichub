@@ -1,18 +1,22 @@
+from django.views import View
 from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib import messages
-from .models import User
+from .models import User, Topic
 
 from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
-def index(request):
-    return render(request, 'index.html')
+class Home(View):
+    def get(self, request):
+        topics = Topic.objects.all()
+        return render(request, 'index.html', {'topics': topics})
 
 @login_required
 def profile(request):
-    return render(request, 'profile.html')
+    topics = Topic.objects.filter(user=request.user)
+    return render(request, 'profile.html', {'topics': topics})
 
 @login_required
 def edit_profile(request):

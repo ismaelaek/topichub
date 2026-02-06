@@ -1,9 +1,10 @@
+from forum.views import Home
 from django.urls import path
 from django.contrib.auth import views as auth_views
-from .views import index, register, profile, edit_profile
+from .views import register, profile, edit_profile
 
 urlpatterns = [
-    path('', index, name='index'),
+    path('', Home.as_view(), name='index'),
     path('profile/', profile, name='profile'),
     path('profile/edit/', edit_profile, name='edit_profile'),
     path('register/', register, name='register'),
