@@ -1,6 +1,6 @@
 {% extends "_base.html" %}
-{% load custom_tags %}
 {% load static %}
+{% load humanize %}
 {% block content %}
     <div class="h-full">
         <div class="space-y-4">
@@ -70,7 +70,7 @@
                             </div>
                             <span class="text-xs text-gray-500">{{ topic.user.username }}</span>
                             <span class="text-gray-300">·</span>
-                            <span class="text-xs text-gray-400">{{ topic.created_at }}</span>
+                            <span class="text-xs text-gray-400">{{ topic.created_at|naturaltime }}</span>
                         </div>
                         <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
                             {{ topic.title }}
