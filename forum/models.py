@@ -48,3 +48,8 @@ class Vote(models.Model):
 
     def __str__(self):
         return self.type
+    
+    class Meta:
+        unique_together = ('user', 'topic')
+
+    

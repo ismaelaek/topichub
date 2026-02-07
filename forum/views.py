@@ -1,8 +1,9 @@
 from django.views import View
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib import messages
 from .models import User, Topic
+from django.http import HttpResponseForbidden
 
 from django.contrib.auth.decorators import login_required
 
@@ -10,8 +11,57 @@ from django.contrib.auth.decorators import login_required
 
 class Home(View):
     def get(self, request):
-        topics = Topic.objects.all()
+        topics = Topic.objects.all().order_by('-created_at')
         return render(request, 'index.html', {'topics': topics})
+
+    def post(self, request):
+        if not request.user.is_authenticated:
+            return redirect('login')
+        
+        title = request.POST.get('title')
+        description = request.POST.get('description')
+        
+        if title and description:
+            Topic.objects.create(
+                user=request.user,
+                title=title,
+                description=description
+            )
+            messages.success(request, 'Topic published successfully!')
+        else:
+            messages.error(request, 'Title and description are required.')
+            
+        return redirect('index')
+
+@login_required
+def edit_topic(request, pk):
+    topic = get_object_or_404(Topic, pk=pk)
+    if topic.user != request.user:
+        return HttpResponseForbidden("You are not allowed to edit this topic.")
+    
+    if request.method == 'POST':
+        title = request.POST.get('title')
+        description = request.POST.get('description')
+        if title and description:
+            topic.title = title
+            topic.description = description
+            topic.save()
+            messages.success(request, 'Topic updated successfully!')
+            return redirect('index')
+        else:
+            messages.error(request, 'Title and description are required.')
+            
+    return render(request, 'edit_topic.html', {'topic': topic})
+
+@login_required
+def delete_topic(request, pk):
+    topic = get_object_or_404(Topic, pk=pk)
+    if topic.user != request.user:
+        return HttpResponseForbidden("You are not allowed to delete this topic.")
+    
+    topic.delete()
+    messages.success(request, 'Topic deleted successfully!')
+    return redirect(request.META.get('HTTP_REFERER', 'index'))
 
 @login_required
 def profile(request):
