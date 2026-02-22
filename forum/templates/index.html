@@ -2,133 +2,171 @@
 {% load static %}
 {% load humanize %}
 {% block content %}
-    <!-- ── Compose Form ── -->
-    {% if user.is_authenticated %}
-        <div class="bg-white border border-gray-200 rounded-base shadow-sm mb-8 overflow-hidden transition-all duration-200 hover:shadow-md">
-            <form action="" method="post" class="p-5">
-                {% csrf_token %}
-                <div class="flex gap-4">
-                    <!-- User Avatar -->
-                    <div class="shrink-0">
-                        {% if user.avatar %}
-                            <img class="w-10 h-10 rounded-full object-cover ring-2 ring-gray-50"
-                                 src="{{ user.avatar.url }}"
-                                 alt="{{ user.username }}"
-                                 width="40"
-                                 height="40">
-                        {% else %}
-                            <div class="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-lg">
-                                {{ user.username|make_list|first|upper }}
+    <div class="space-y-4">
+        <!-- ── Compose Form ── -->
+        {% if user.is_authenticated %}
+            <div class="bg-white border border-gray-200 rounded-base shadow-sm mb-6 p-4">
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <div class="flex gap-3">
+                        <div class="shrink-0 mt-1">
+                            {% if user.avatar %}
+                                <img class="w-9 h-9 rounded-full object-cover border border-gray-100"
+                                     src="{{ user.avatar.url }}"
+                                     alt="{{ user.username }}">
+                            {% else %}
+                                <div class="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-xs">
+                                    {{ user.username|make_list|first|upper }}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="flex-1 space-y-3">
+                            <input type="text"
+                                   name="title"
+                                   placeholder="Topic Title"
+                                   class="w-full text-sm font-bold text-gray-900 border-none p-0 focus:ring-0 placeholder-gray-400"
+                                   required>
+                            <textarea name="description"
+                                      rows="2"
+                                      placeholder="What's on your mind?"
+                                      class="w-full text-xs text-gray-600 border-none p-0 focus:ring-0 placeholder-gray-400 resize-none min-h-[40px]"
+                                      required></textarea>
+                            <div class="flex items-center justify-between pt-3 border-t border-gray-50">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-bold text-gray-400 uppercase">Category</span>
+                                    <select name="category"
+                                            class="text-[10px] font-bold text-gray-600 bg-gray-50 border border-gray-200 rounded-md px-2.5 py-1 focus:ring-1 focus:ring-primary-500 outline-none cursor-pointer">
+                                        <option value="">General</option>
+                                        {% for category in categories %}<option value="{{ category.id }}">{{ category.name }}</option>{% endfor %}
+                                    </select>
+                                </div>
+                                <button type="submit"
+                                        class="bg-primary-700 hover:bg-primary-800 text-white text-[11px] font-bold px-6 py-2 rounded-base transition-all transform active:scale-95 cursor-pointer shadow-sm">
+                                    Post Topic
+                                </button>
                             </div>
-                        {% endif %}
-                    </div>
-                    <div class="flex-1 space-y-3">
-                        <!-- Title Input -->
-                        <input type="text"
-                               name="title"
-                               placeholder="What's on your mind? (Title)"
-                               class="w-full text-lg font-semibold placeholder-gray-400 border-none p-0 focus:ring-0 bg-transparent text-gray-900"
-                               required>
-                        <!-- Content Input -->
-                        <textarea name="description"
-                                  rows="3"
-                                  placeholder="Share more details..."
-                                  class="w-full text-base text-gray-600 placeholder-gray-400 border-none p-0 focus:ring-0 bg-transparent resize-none min-h-[80px]"
-                                  required></textarea>
-                    </div>
-                </div>
-                <!-- Toolbar & Submit -->
-                <div class="flex justify-end w-full mt-4 pt-4 border-t border-gray-100">
-                    <button type="submit"
-                            class="bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-6 py-2.5 rounded-full transition-all shadow-sm hover:shadow-primary-500/30 transform active:scale-95 cursor-pointer">
-                        Publish 
-                    </button>
-                </div>
-            </form>
-        </div>
-    {% endif %}
-    <!-- ── Header ── -->
-    <div class="flex items-center justify-between mb-5 pb-3 border-b border-gray-200">
-        <h1 class="text-xl font-semibold text-gray-900">Latest Topics</h1>
-    </div>
-    {% for topic in topics %}
-        <div class="group flex items-start justify-between gap-4 py-4 border-b border-gray-100 hover:border-primary-300 transition-colors">
-            <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2 mb-1.5">
-                    <div class="inline-flex items-center justify-center w-8 h-8 overflow-hidden rounded-full bg-white border-2 border-primary-100 shadow-xs">
-                        {% if topic.user.avatar %}
-                            <img class="w-full h-full object-cover"
-                                 src="{{ topic.user.avatar.url }}"
-                                 alt="user photo">
-                        {% else %}
-                            <div class="relative w-full h-full overflow-hidden bg-gray-100">
-                                <img class="w-full h-full object-cover"
-                                     src="{% static 'images/avatar.jpg' %}"
-                                     alt="user photo">
-                            </div>
-                        {% endif %}
-                    </div>
-                    <span class="text-xs text-gray-500">{{ topic.user.username }}</span>
-                    <span class="text-gray-300">·</span>
-                    <span class="text-xs text-gray-400">{{ topic.created_at|naturaltime }}</span>
-                </div>
-                <h2 class="text-sm font-medium text-gray-900 group-hover:text-primary-700 transition-colors truncate">
-                    {{ topic.title }}
-                </h2>
-                <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">{{ topic.description }}</p>
-            </div>
-            <div class="flex flex-col items-end justify-between shrink-0 pt-0.5">
-                {% if user == topic.user %}
-                    <div class="relative">
-                        <button onclick="toggleTopicMenu(event, 'menu-{{ topic.id }}')"
-                                class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                            </svg>
-                        </button>
-                        <div id="menu-{{ topic.id }}"
-                             class="hidden absolute right-0 mt-2 w-36 bg-white border border-gray-100 rounded-xl shadow-lg py-1 z-50 overflow-hidden ring-1 ring-black ring-opacity-5">
-                            <a href="{% url 'edit_topic' topic.id %}"
-                               class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                </svg>
-                                Edit
-                            </a>
-                            <a href="{% url 'delete_topic' topic.id %}"
-                               onclick="return confirm('Are you sure you want to delete this topic?')"
-                               class="flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                </svg>
-                                Delete
-                            </a>
                         </div>
                     </div>
-                {% endif %}
-                <div class="flex flex-col items-end gap-1 mt-auto">
-                    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded-base">{{ topic.answers.count }} replies</span>
-                    <span class="text-xs text-gray-400">{{ topic.votes.count }} votes</span>
-                </div>
+                </form>
             </div>
+        {% endif %}
+        <!-- ── Header ── -->
+        <div class="flex items-center justify-between mb-2 pb-2 border-b border-gray-100">
+            <h1 class="text-sm font-bold text-gray-900">
+                {% if selected_category %}
+                    {{ selected_category.name }}
+                {% else %}
+                    Latest Topics
+                {% endif %}
+            </h1>
+            {% if selected_category %}
+                <a href="{% url 'index' %}"
+                   class="text-[10px] font-bold text-primary-600 uppercase hover:underline">Clear</a>
+            {% endif %}
         </div>
-    {% endfor %}
+        <!-- ── Topic feed ── -->
+        <div class="divide-y divide-gray-100 bg-white border border-gray-200 rounded-base overflow-hidden">
+            {% for topic in topics %}
+                <article class="p-4 hover:bg-gray-50/50 transition-colors">
+                    <div class="flex gap-3">
+                        <div class="shrink-0">
+                            <div class="w-8 h-8 rounded-full overflow-hidden border border-gray-100 bg-gray-50">
+                                {% if topic.user.avatar %}
+                                    <img class="w-full h-full object-cover"
+                                         src="{{ topic.user.avatar.url }}"
+                                         alt="{{ topic.user.username }}">
+                                {% else %}
+                                    <div class="w-full h-full flex items-center justify-center bg-gray-100 text-[10px] text-gray-400 font-bold uppercase">
+                                        {{ topic.user.username|make_list|first }}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-0.5">
+                                <span class="text-xs font-bold text-gray-600">{{ topic.user.username }}</span>
+                                <span class="text-[10px] text-gray-400">{{ topic.created_at|naturaltime }}</span>
+                                {% if topic.category %}
+                                    <span class="text-gray-300">·</span>
+                                    <a href="{% url 'category_topics' topic.category.slug %}"
+                                       class="text-xs text-primary-600 font-medium hover:underline">{{ topic.category.name }}</a>
+                                {% endif %}
+                            </div>
+                            <a href="{% url 'topic_detail' topic.slug %}"
+                               class="block group cursor-pointer mt-2">
+                                <h2 class="text-sm font-bold text-gray-800 group-hover:text-primary-700 transition-colors leading-tight mb-1">
+                                    {{ topic.title }}
+                                </h2>
+                                <p class="text-[11px] text-gray-500 line-clamp-2 leading-relaxed">{{ topic.description }}</p>
+                            </a>
+                            <div class="flex items-center gap-3 mt-4">
+                                <div class="flex items-center bg-gray-50 rounded-full border border-gray-200 p-0.5 shadow-xs">
+                                    <form action="{% url 'vote' topic.id %}" method="post" class="inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="vote_type" value="upvote">
+                                        <button type="submit"
+                                                class="group flex items-center gap-2 px-3 py-1.5 rounded-l-full text-xs font-bold text-gray-600 hover:bg-white hover:text-primary-700 transition-all border-r border-gray-200 cursor-pointer">
+                                            <svg class="w-3.5 h-3.5 text-gray-400 group-hover:text-primary-600"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+                                            </svg>
+                                            <span>Upvote</span>
+                                            <span class="text-gray-300">·</span>
+                                            <span>{{ topic.total_score }}</span>
+                                        </button>
+                                    </form>
+                                    <form action="{% url 'vote' topic.id %}" method="post" class="inline">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="vote_type" value="downvote">
+                                        <button type="submit"
+                                                class="group p-1.5 px-2.5 rounded-r-full text-gray-400 hover:bg-white hover:text-red-500 transition-all cursor-pointer">
+                                            <svg class="w-3.5 h-3.5 group-hover:text-red-500"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                            </svg>
+                                        </button>
+                                    </form>
+                                </div>
+                                <span class="text-xs text-gray-400 font-medium">{{ topic.answers.count }} reactions</span>
+                            </div>
+                        </div>
+                        {% if user == topic.user %}
+                            <div class="relative">
+                                <button onclick="toggleTopicMenu(event, 'menu-{{ topic.id }}')"
+                                        class="p-1 text-gray-300 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-all cursor-pointer">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+                                    </svg>
+                                </button>
+                                <div id="menu-{{ topic.id }}"
+                                     class="hidden absolute right-0 mt-1 w-28 bg-white border border-gray-100 rounded-lg shadow-lg py-1 z-50 ring-1 ring-black ring-opacity-5">
+                                    <a href="{% url 'edit_topic' topic.id %}"
+                                       class="block px-3 py-1.5 text-[10px] font-bold text-gray-700 hover:bg-primary-50">Edit</a>
+                                    <a href="{% url 'delete_topic' topic.id %}"
+                                       onclick="return confirm('Delete?')"
+                                       class="block px-3 py-1.5 text-[10px] font-bold text-red-600 hover:bg-red-50">Delete</a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
     <script>
-        function toggleTopicMenu(event, menuId) {
-            event.stopPropagation();
-            const menu = document.getElementById(menuId);
-            const allMenus = document.querySelectorAll('[id^="menu-"]');
-            
-            allMenus.forEach(m => {
-                if (m.id !== menuId) m.classList.add('hidden');
-            });
-            
-            menu.classList.toggle('hidden');
-        }
-
-        document.addEventListener('click', () => {
-            const allMenus = document.querySelectorAll('[id^="menu-"]');
-            allMenus.forEach(m => m.classList.add('hidden'));
-        });
+    function toggleTopicMenu(event, menuId) {
+        event.stopPropagation();
+        const menu = document.getElementById(menuId);
+        const allMenus = document.querySelectorAll('[id^="menu-"]');
+        allMenus.forEach(m => { if (m.id !== menuId) m.classList.add('hidden'); });
+        menu.classList.toggle('hidden');
+    }
+    document.addEventListener('click', () => {
+        document.querySelectorAll('[id^="menu-"]').forEach(m => m.classList.add('hidden'));
+    });
     </script>
 {% endblock content %}

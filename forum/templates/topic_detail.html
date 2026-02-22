@@ -1,0 +1,140 @@
+{% extends "_base.html" %}
+{% load static %}
+{% load humanize %}
+{% block content %}
+    <div class="space-y-6">
+        <!-- Breadcrumb -->
+        <div class="flex items-center gap-2 text-xs text-gray-500 mb-4">
+            <a href="{% url 'index' %}" class="hover:text-primary-700">Home</a>
+            <span>/</span>
+            <span class="truncate">{{ topic.title }}</span>
+        </div>
+        <!-- Main Topic -->
+        <div class="bg-white border border-gray-200 rounded-base shadow-sm overflow-hidden">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
+                        {% if topic.user.avatar %}
+                            <img class="w-full h-full object-cover"
+                                 src="{{ topic.user.avatar.url }}"
+                                 alt="{{ topic.user.username }}">
+                        {% else %}
+                            <img class="w-full h-full object-cover"
+                                 src="{% static 'images/avatar.jpg' %}"
+                                 alt="{{ topic.user.username }}">
+                        {% endif %}
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-gray-900">{{ topic.user.username }}</div>
+                        <div class="text-xs text-gray-500">{{ topic.created_at|naturaltime }}</div>
+                    </div>
+                    {% if topic.category %}
+                        <div class="ml-auto">
+                            <a href="{% url 'category_topics' topic.category.slug %}"
+                               class="text-xs text-primary-600 font-medium hover:underline">{{ topic.category.name }}</a>
+                        </div>
+                    {% endif %}
+                </div>
+                <h1 class="text-xl font-bold text-gray-900 mb-4">{{ topic.title }}</h1>
+                <div class="text-base text-gray-600 leading-relaxed whitespace-pre-wrap">{{ topic.description }}</div>
+                <div class="mt-6 pt-6 border-t border-gray-100 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center bg-gray-50 rounded-full border border-gray-200 p-0.5 shadow-xs">
+                            <form action="{% url 'vote' topic.id %}" method="post" class="inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="vote_type" value="upvote">
+                                <button type="submit"
+                                        class="group flex items-center gap-2 px-4 py-1.5 rounded-l-full text-xs font-bold text-gray-600 hover:bg-white hover:text-primary-700 transition-all border-r border-gray-200 cursor-pointer">
+                                    <svg class="w-4 h-4 text-gray-400 group-hover:text-primary-600"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7" />
+                                    </svg>
+                                    <span>Upvote</span>
+                                    <span class="text-gray-300">·</span>
+                                    <span>{{ topic.total_score }}</span>
+                                </button>
+                            </form>
+                            <form action="{% url 'vote' topic.id %}" method="post" class="inline">
+                                {% csrf_token %}
+                                <input type="hidden" name="vote_type" value="downvote">
+                                <button type="submit"
+                                        class="group p-1.5 px-3 rounded-r-full text-gray-400 hover:bg-white hover:text-red-500 transition-all cursor-pointer">
+                                    <svg class="w-4 h-4 group-hover:text-red-500"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">{{ answers.count }} reactions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Reply Section -->
+        <div class="bg-white border border-gray-200 rounded-base shadow-sm overflow-hidden">
+            <div class="p-5">
+                <h3 class="text-sm font-bold text-gray-900 mb-4 uppercase tracking-wider">Your Reply</h3>
+                {% if user.is_authenticated %}
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <textarea name="content"
+                                  rows="4"
+                                  class="w-full text-sm text-gray-600 placeholder-gray-400 border border-gray-200 rounded-base p-3 focus:ring-1 focus:ring-primary-500 focus:border-primary-500 outline-none resize-none transition-all"
+                                  placeholder="Write your thoughts..."
+                                  required></textarea>
+                        <div class="flex justify-end mt-4">
+                            <button type="submit"
+                                    class="bg-primary-700 hover:bg-primary-800 text-white text-xs font-bold px-6 py-2.5 rounded-base transition-colors cursor-pointer">
+                                Post Reply
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="text-center py-4">
+                        <p class="text-sm text-gray-500">
+                            Please <a href="{% url 'login' %}"
+    class="text-primary-700 font-semibold hover:underline">sign in</a> to participate in the discussion.
+                        </p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <!-- Replies List -->
+        <div class="space-y-4">
+            <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wider pl-1">Discussion</h3>
+            {% for answer in answers %}
+                <div class="bg-white border border-gray-200 rounded-base shadow-sm p-5 flex gap-4 transition-all hover:border-primary-300">
+                    <div class="shrink-0">
+                        <div class="w-8 h-8 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
+                            {% if answer.user.avatar %}
+                                <img class="w-full h-full object-cover"
+                                     src="{{ answer.user.avatar.url }}"
+                                     alt="{{ answer.user.username }}">
+                            {% else %}
+                                <img class="w-full h-full object-cover"
+                                     src="{% static 'images/avatar.jpg' %}"
+                                     alt="{{ answer.user.username }}">
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-gray-900">{{ answer.user.username }}</span>
+                            <span class="text-[10px] text-gray-400 font-medium">{{ answer.created_at|naturaltime }}</span>
+                        </div>
+                        <div class="text-sm text-gray-600 leading-relaxed">{{ answer.content|linebreaks }}</div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="bg-white border border-gray-200 border-dashed rounded-base p-8 text-center">
+                    <p class="text-sm text-gray-400">No replies yet. Start the conversation!</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock content %}

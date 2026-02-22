@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
 from django.contrib.auth.models import Group
-from .models import User, Topic, Answer
+from .models import User, Topic, Answer, Category
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 from unfold.admin import ModelAdmin
 
@@ -29,10 +29,18 @@ class GroupAdmin(BaseGroupAdmin, ModelAdmin):
     pass
 
 
+@admin.register(Category)
+class CategoryAdmin(ModelAdmin):
+    list_display = ("name", "slug")
+    search_fields = ("name",)
+    prepopulated_fields = {"slug": ("name",)}
+
+
 @admin.register(Topic)
 class TopicAdmin(ModelAdmin):
-    list_display = ("title", "user", "created_at")
+    list_display = ("title", "user", "category", "slug", "created_at")
     search_fields = ("title", "description")
+    prepopulated_fields = {"slug": ("title",)}
 
 
 @admin.register(Answer)

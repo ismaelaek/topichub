@@ -1,7 +1,7 @@
 import random
 from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
-from forum.models import Topic, Answer, Vote
+from forum.models import Topic, Answer, Vote, Category
 from forum.seeders.data import DATA_USERS, DATA_TOPICS, DATA_ANSWERS
 
 User = get_user_model()
@@ -22,6 +22,7 @@ class Command(BaseCommand):
             Vote.objects.all().delete()
             Answer.objects.all().delete()
             Topic.objects.all().delete()
+            Category.objects.all().delete()
             self.stdout.write(self.style.SUCCESS('Data cleared.'))
 
         self.stdout.write('Seeding data...')
@@ -43,6 +44,14 @@ class Command(BaseCommand):
                 self.stdout.write(f'Created user: {user.username}')
             created_users.append(user)
 
+        self.stdout.write('Creating categories...')
+        category_names = ['Development', 'Design', 'Productivity', 'Hardware', 'Artificial Intelligence']
+        categories = []
+        for name in category_names:
+            cat, _ = Category.objects.get_or_create(name=name)
+            categories.append(cat)
+            self.stdout.write(f'  Created category: {name}')
+
         available_topics = DATA_TOPICS.copy()
         random.shuffle(available_topics)
 
@@ -57,7 +66,8 @@ class Command(BaseCommand):
                 topic = Topic.objects.create(
                     user=user,
                     title=topic_data['title'],
-                    description=topic_data['description']
+                    description=topic_data['description'],
+                    category=random.choice(categories) if categories else None
                 )
                 all_topics.append(topic)
                 self.stdout.write(f'  Created topic: "{topic.title}" by {user.username}')

@@ -66,16 +66,16 @@ mysql -u root -p -e "CREATE DATABASE topic_hub CHARACTER SET utf8mb4 COLLATE utf
 python manage.py migrate
 ```
 
-6. **Seed database (Dummy data for testing)**
-
-```bash
-python manage.py seed
-```
-
-7. **Create superuser**
+6. **Create superuser**
 
 ```bash
 python manage.py createsuperuser
+```
+
+7. **Seed database (Dummy data for testing)**
+
+```bash
+python manage.py seed
 ```
 
 8. **Run development server**

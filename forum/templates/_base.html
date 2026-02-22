@@ -58,6 +58,12 @@
                                     <a href="{% url 'profile' %}"
                                        class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded">Profile</a>
                                 </li>
+                                {% if user.is_staff %}
+                                    <li>
+                                        <a href="/admin/"
+                                           class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded text-primary-700">Admin Dashboard</a>
+                                    </li>
+                                {% endif %}
                                 <li>
                                     <form action="{% url 'logout' %}" method="post">
                                         {% csrf_token %}
@@ -210,53 +216,21 @@
                         </div>
                         <!-- Topics card -->
                         <div class="bg-white border border-gray-200 rounded-base shadow-xs p-4">
-                            <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Popular Topics</h4>
+                            <h4 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Categories</h4>
                             <ul class="space-y-0.5">
-                                <li>
-                                    <a href="#"
-                                       class="flex items-center justify-between px-2.5 py-2 rounded-base text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-base">🐍</span> Python
-                                        </span>
-                                        <span class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-base">48</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#"
-                                       class="flex items-center justify-between px-2.5 py-2 rounded-base text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-base">🌐</span> Web Dev
-                                        </span>
-                                        <span class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-base">35</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#"
-                                       class="flex items-center justify-between px-2.5 py-2 rounded-base text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-base">☁️</span> DevOps
-                                        </span>
-                                        <span class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-base">22</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#"
-                                       class="flex items-center justify-between px-2.5 py-2 rounded-base text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-base">🛡️</span> Security
-                                        </span>
-                                        <span class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-base">18</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#"
-                                       class="flex items-center justify-between px-2.5 py-2 rounded-base text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
-                                        <span class="flex items-center gap-2.5">
-                                            <span class="text-base">📱</span> Mobile
-                                        </span>
-                                        <span class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-base">14</span>
-                                    </a>
-                                </li>
+                                {% for category in all_categories %}
+                                    <li>
+                                        <a href="{% url 'category_topics' category.slug %}"
+                                           class="flex items-center justify-between px-2.5 py-2 rounded-base text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-700 transition-colors">
+                                            <span class="flex items-center gap-2.5">
+                                                <span class="text-base">📁</span> {{ category.name }}
+                                            </span>
+                                            <span class="text-xs text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded-base">{{ category.topics.count }}</span>
+                                        </a>
+                                    </li>
+                                {% empty %}
+                                    <li class="px-2.5 py-2 text-xs text-gray-400 italic">No categories yet</li>
+                                {% endfor %}
                             </ul>
                         </div>
                         <!-- Rules card -->
@@ -293,9 +267,7 @@
                    class="flex justify-center items-center text-2xl font-semibold text-gray-900">
                     <img src="{% static 'images/logo.png' %}" class="h-7" alt="Topic hub" />
                 </a>
-                <p class="my-6 text-gray-500">
-                    A place to discuss everything.
-                </p>
+                <p class="my-6 text-gray-500">A place to discuss everything.</p>
                 <ul class="flex flex-wrap justify-center items-center mb-6 text-gray-900">
                     <li>
                         <a href="{% url 'index' %}" class="mr-4 hover:underline md:mr-6">Home</a>

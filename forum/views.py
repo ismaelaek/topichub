@@ -2,7 +2,7 @@ from django.views import View
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib import messages
-from .models import User, Topic
+from .models import User, Topic, Category, Answer, Vote
 from django.http import HttpResponseForbidden
 
 from django.contrib.auth.decorators import login_required
@@ -12,7 +12,8 @@ from django.contrib.auth.decorators import login_required
 class Home(View):
     def get(self, request):
         topics = Topic.objects.all().order_by('-created_at')
-        return render(request, 'index.html', {'topics': topics})
+        categories = Category.objects.all()
+        return render(request, 'index.html', {'topics': topics, 'categories': categories})
 
     def post(self, request):
         if not request.user.is_authenticated:
@@ -20,12 +21,18 @@ class Home(View):
         
         title = request.POST.get('title')
         description = request.POST.get('description')
+        category_id = request.POST.get('category')
         
         if title and description:
+            category = None
+            if category_id:
+                category = Category.objects.filter(id=category_id).first()
+                
             Topic.objects.create(
                 user=request.user,
                 title=title,
-                description=description
+                description=description,
+                category=category
             )
             messages.success(request, 'Topic published successfully!')
         else:
@@ -33,25 +40,71 @@ class Home(View):
             
         return redirect('index')
 
+class CategoryTopics(View):
+    def get(self, request, slug):
+        category = get_object_or_404(Category, slug=slug)
+        topics = Topic.objects.filter(category=category).order_by('-created_at')
+        return render(request, 'index.html', {
+            'topics': topics, 
+            'selected_category': category
+        })
+
+class TopicDetail(View):
+    def get(self, request, slug):
+        topic = get_object_or_404(Topic, slug=slug)
+        answers = topic.answers.all().order_by('-created_at')
+        return render(request, 'topic_detail.html', {
+            'topic': topic,
+            'answers': answers
+        })
+    
+    def post(self, request, slug):
+        if not request.user.is_authenticated:
+            return redirect('login')
+            
+        topic = get_object_or_404(Topic, slug=slug)
+        content = request.POST.get('content')
+        
+        if content:
+            Answer.objects.create(
+                user=request.user,
+                topic=topic,
+                content=content
+            )
+            messages.success(request, 'Answer posted successfully!')
+        else:
+            messages.error(request, 'Content cannot be empty.')
+            
+        return redirect('topic_detail', slug=slug)
+
 @login_required
 def edit_topic(request, pk):
     topic = get_object_or_404(Topic, pk=pk)
+    categories = Category.objects.all()
     if topic.user != request.user:
         return HttpResponseForbidden("You are not allowed to edit this topic.")
     
     if request.method == 'POST':
         title = request.POST.get('title')
         description = request.POST.get('description')
+        category_id = request.POST.get('category')
+        
         if title and description:
             topic.title = title
             topic.description = description
+            
+            category = None
+            if category_id:
+                category = Category.objects.filter(id=category_id).first()
+            topic.category = category
+            
             topic.save()
             messages.success(request, 'Topic updated successfully!')
             return redirect('index')
         else:
             messages.error(request, 'Title and description are required.')
             
-    return render(request, 'edit_topic.html', {'topic': topic})
+    return render(request, 'edit_topic.html', {'topic': topic, 'categories': categories})
 
 @login_required
 def delete_topic(request, pk):
@@ -113,3 +166,24 @@ def register(request):
         return redirect('index')
 
     return render(request, 'register.html')
+
+@login_required
+def vote(request, topic_id):
+    if request.method == 'POST':
+        topic = get_object_or_404(Topic, id=topic_id)
+        vote_type = request.POST.get('vote_type')
+        
+        if vote_type in ['upvote', 'downvote']:
+            existing_vote = Vote.objects.filter(user=request.user, topic=topic).first()
+            
+            if existing_vote:
+                if existing_vote.type == vote_type:
+                    existing_vote.delete()
+                else:
+                    existing_vote.type = vote_type
+                    existing_vote.save()
+            else:
+                Vote.objects.create(user=request.user, topic=topic, type=vote_type)
+        
+        return redirect(request.META.get('HTTP_REFERER', 'index'))
+    return redirect('index')
