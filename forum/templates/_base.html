@@ -58,10 +58,15 @@
                                     <a href="{% url 'profile' %}"
                                        class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded">Profile</a>
                                 </li>
-                                {% if user.is_staff %}
+                                {% if user.role == 'admin' %}
                                     <li>
-                                        <a href="/admin/"
-                                           class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded text-primary-700">Admin Dashboard</a>
+                                        <a href="{% url 'admin_dashboard' %}"
+                                           class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded font-bold text-red-600">Admin Space</a>
+                                    </li>
+                                {% elif user.role == 'manager' %}
+                                    <li>
+                                        <a href="{% url 'manager_dashboard' %}"
+                                           class="inline-flex items-center w-full p-2 hover:bg-gray-100 hover:text-gray-900 rounded font-bold text-blue-600">Manager Space</a>
                                     </li>
                                 {% endif %}
                                 <li>

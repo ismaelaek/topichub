@@ -1,9 +1,12 @@
 from django.urls import path
 from django.contrib.auth import views as auth_views
-from .views import register, profile, edit_profile, edit_topic, delete_topic, Home, CategoryTopics, TopicDetail, vote
+from .views import register, profile, edit_profile, edit_topic, delete_topic, Home, CategoryTopics, TopicDetail, vote, dashboard_redirect, admin_dashboard, manager_dashboard
 
 urlpatterns = [
     path('', Home.as_view(), name='index'),
+    path('dashboard/', dashboard_redirect, name='dashboard_redirect'),
+    path('dashboard/admin/', admin_dashboard, name='admin_dashboard'),
+    path('dashboard/manager/', manager_dashboard, name='manager_dashboard'),
     path('profile/', profile, name='profile'),
     path('profile/edit/', edit_profile, name='edit_profile'),
     path('topic/<slug:slug>/', TopicDetail.as_view(), name='topic_detail'),

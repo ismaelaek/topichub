@@ -22,6 +22,10 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     form = UserChangeForm
     add_form = UserCreationForm
     change_password_form = AdminPasswordChangeForm
+    list_display = ("username", "email", "role", "is_staff")
+    fieldsets = BaseUserAdmin.fieldsets + (
+        ("Extra Fields", {"fields": ("role", "bio", "avatar")}),
+    )
 
 
 @admin.register(Group)

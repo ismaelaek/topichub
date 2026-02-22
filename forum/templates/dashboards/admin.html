@@ -1,0 +1,68 @@
+{% extends "_base.html" %}
+{% load static %}
+{% block content %}
+    <div class="space-y-6">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
+            <div class="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-xs font-bold uppercase tracking-wider">
+                System Overview
+            </div>
+        </div>
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-base border border-gray-200 shadow-sm">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-1">Total Topics</div>
+                <div class="text-3xl font-black text-gray-900">{{ stats.topics }}</div>
+            </div>
+            <div class="bg-white p-6 rounded-base border border-gray-200 shadow-sm">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-1">Active Users</div>
+                <div class="text-3xl font-black text-gray-900">{{ stats.users }}</div>
+            </div>
+            <div class="bg-white p-6 rounded-base border border-gray-200 shadow-sm">
+                <div class="text-xs font-bold text-gray-400 uppercase mb-1">Total Answers</div>
+                <div class="text-3xl font-black text-gray-900">{{ stats.answers }}</div>
+            </div>
+        </div>
+        <!-- Recent Users Table -->
+        <div class="bg-white border border-gray-200 rounded-base overflow-hidden shadow-sm">
+            <div class="p-4 border-b border-gray-100">
+                <h2 class="text-sm font-bold text-gray-900 uppercase">Recent Registrations</h2>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 text-[10px] font-bold text-gray-500 uppercase">
+                        <tr>
+                            <th class="px-6 py-3">User</th>
+                            <th class="px-6 py-3">Email</th>
+                            <th class="px-6 py-3">Role</th>
+                            <th class="px-6 py-3">Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        {% for user in recent_users %}
+                            <tr class="text-sm">
+                                <td class="px-6 py-4 flex items-center gap-3">
+                                    {% if user.avatar %}
+                                        <img class="w-8 h-8 rounded-full" src="{{ user.avatar.url }}" alt="">
+                                    {% else %}
+                                        <div class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-400">
+                                            {{ user.username|first|upper }}
+                                        </div>
+                                    {% endif %}
+                                    <span class="font-semibold text-gray-900">{{ user.username }}</span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-500">{{ user.email }}</td>
+                                <td class="px-6 py-4">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase {% if user.role == 'admin' %}bg-red-50 text-red-600{% elif user.role == 'manager' %}bg-blue-50 text-blue-600{% else %}bg-green-50 text-green-600{% endif %}">
+                                        {{ user.role }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-gray-400 text-xs">{{ user.date_joined|date:"M d, Y" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -140,7 +140,7 @@ STATICFILES_FINDERS = (
 
 AUTH_USER_MODEL = 'forum.User'
 
-LOGIN_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = '/dashboard/'
 LOGOUT_REDIRECT_URL = '/'
 
 MEDIA_URL = '/media/'

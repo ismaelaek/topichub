@@ -36,10 +36,14 @@ class Command(BaseCommand):
                     'first_name': user_data['first_name'],
                     'last_name': user_data['last_name'],
                     'bio': user_data['bio'],
+                    'role': user_data.get('role', 'user'),
                 }
             )
             if created:
                 user.set_password(user_data['password'])
+                if user.role == 'admin':
+                    user.is_staff = True
+                    user.is_superuser = True
                 user.save()
                 self.stdout.write(f'Created user: {user.username}')
             created_users.append(user)

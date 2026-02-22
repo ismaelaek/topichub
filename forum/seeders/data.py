@@ -6,6 +6,7 @@ DATA_USERS = [
         'first_name': 'John',
         'last_name': 'Doe',
         'bio': 'Software engineer and tech enthusiast.',
+        'role': 'admin',
         'password': 'password123'
     },
     {
@@ -14,6 +15,7 @@ DATA_USERS = [
         'first_name': 'Jane',
         'last_name': 'Smith',
         'bio': 'Nature lover and photographer.',
+        'role': 'manager',
         'password': 'password123'
     },
     {
@@ -22,6 +24,7 @@ DATA_USERS = [
         'first_name': 'Alex',
         'last_name': 'Web',
         'bio': 'Web developer and gamer.',
+        'role': 'user',
         'password': 'password123'
     }
 ]

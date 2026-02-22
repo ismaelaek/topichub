@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login
 from django.contrib import messages
 from .models import User, Topic, Category, Answer, Vote
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden, HttpResponse
 
 from django.contrib.auth.decorators import login_required
 
@@ -194,3 +194,38 @@ def vote(request, topic_id):
         
         return redirect(request.META.get('HTTP_REFERER', 'index'))
     return redirect('index')
+
+@login_required
+def dashboard_redirect(request):
+    if request.user.role == 'admin':
+        return redirect('admin_dashboard')
+    elif request.user.role == 'manager':
+        return redirect('manager_dashboard')
+    else:
+        return redirect('index')
+
+@login_required
+def admin_dashboard(request):
+    if request.user.role != 'admin':
+        return HttpResponseForbidden("Access Denied")
+    
+    stats = {
+        'topics': Topic.objects.count(),
+        'users': User.objects.count(),
+        'answers': Answer.objects.count(),
+    }
+    recent_users = User.objects.all().order_by('-date_joined')[:5]
+    return render(request, 'dashboards/admin.html', {
+        'stats': stats,
+        'recent_users': recent_users
+    })
+
+@login_required
+def manager_dashboard(request):
+    if request.user.role not in ['manager', 'admin']:
+        return HttpResponseForbidden("Access Denied")
+    
+    recent_topics = Topic.objects.all().order_by('-created_at')[:10]
+    return render(request, 'dashboards/manager.html', {
+        'recent_topics': recent_topics
+    })
