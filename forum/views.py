@@ -52,10 +52,17 @@ class CategoryTopics(View):
 class TopicDetail(View):
     def get(self, request, slug):
         topic = get_object_or_404(Topic, slug=slug)
-        answers = topic.answers.all().order_by('-created_at')
+        sort = request.GET.get('sort', 'newest')
+        
+        if sort == 'oldest':
+            answers = topic.answers.all().order_by('created_at')
+        else:
+            answers = topic.answers.all().order_by('-created_at')
+            
         return render(request, 'topic_detail.html', {
             'topic': topic,
-            'answers': answers
+            'answers': answers,
+            'current_sort': sort
         })
     
     def post(self, request, slug):
