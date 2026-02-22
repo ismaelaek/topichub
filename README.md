@@ -66,13 +66,19 @@ mysql -u root -p -e "CREATE DATABASE topic_hub CHARACTER SET utf8mb4 COLLATE utf
 python manage.py migrate
 ```
 
-6. **Create superuser**
+6. **Seed database (Dummy data for testing)**
+
+```bash
+python manage.py seed
+```
+
+7. **Create superuser**
 
 ```bash
 python manage.py createsuperuser
 ```
 
-7. **Run development server**
+8. **Run development server**
 
 You need to run two terminals:
 
@@ -88,7 +94,7 @@ Terminal 2 (Tailwind CSS):
 npm run dev
 ```
 
-8. **Access the application**
+9. **Access the application**
 
 - Main site: http://127.0.0.1:8000/
 - Admin panel: http://127.0.0.1:8000/admin/

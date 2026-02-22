@@ -12,7 +12,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
               rel="stylesheet">
-        <title>Start Any Conversation Todya - Topic Hub</title>
+        <title>Start Any Conversation Today - Topic Hub</title>
         {% compress css %}
             <link rel="stylesheet" href="{% static 'src/output.css' %}">
         {% endcompress %}
@@ -291,14 +291,14 @@
             <div class="mx-auto max-w-screen-xl text-center">
                 <a href="#"
                    class="flex justify-center items-center text-2xl font-semibold text-gray-900">
-                    <img src="{% static 'images/logo.png' %}" class="h-7" alt="Flowbite Logo" />
+                    <img src="{% static 'images/logo.png' %}" class="h-7" alt="Topic hub" />
                 </a>
                 <p class="my-6 text-gray-500">
-                    Open-source library of over 400+ web components and interactive elements built for better web.
+                    A place to discuss everything.
                 </p>
                 <ul class="flex flex-wrap justify-center items-center mb-6 text-gray-900">
                     <li>
-                        <a href="#" class="mr-4 hover:underline md:mr-6">Home</a>
+                        <a href="{% url 'index' %}" class="mr-4 hover:underline md:mr-6">Home</a>
                     </li>
                     <li>
                         <a href="#" class="mr-4 hover:underline md:mr-6">Topics</a>
